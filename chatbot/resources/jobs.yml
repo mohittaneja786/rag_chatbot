@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    New_Job_2026_12_23_20_00_54:
+      name: rag_chatbot_pipeline
+      tasks:
+        - task_key: Ingest_chunk
+          notebook_task:
+            notebook_path: ../src/ingest_and_chunk.ipynb
+            base_parameters:
+              catalog: ""
+              schema: ""
+              volume: ""
+        - task_key: vs_index
+          depends_on:
+            - task_key: Ingest_chunk
+          notebook_task:
+            notebook_path: ../src/VS_index.ipynb
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/mohittaneja222@gmail.com
+      parameters:
+        - default: rag_chatbot
+          name: catalog
+        - default: bronze
+          name: schema
+        - default: docs
+          name: volume
